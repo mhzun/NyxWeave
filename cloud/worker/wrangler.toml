@@ -5,7 +5,7 @@
 name = "nyxweave-d1-test"            # 正式环境请改为 nyxweave-d1
 main = "worker.js"
 compatibility_date = "2025-01-01"
-account_id = "1effc2e46375e1a5547e6b851fb9c37e"   # Cloudflare Account ID（自动解析自 token）
+account_id = "<CF_ACCOUNT_ID>"   # Cloudflare Account ID（自动解析自 token）
 
 # 浏览器管理台（带登录）作为静态资源随 Worker 一起部署；
 # worker.js 会把非 /rpc、非 /api、非 /health 的 GET 交给 env.ASSETS.fetch()。
@@ -20,7 +20,7 @@ routes = [
 [[d1_databases]]
 binding = "DB"                         # worker.js 中 env.DB
 database_name = "nyxweave-test"        # D1 库名
-database_id = "3f1baa32-a97b-49c9-9fb5-3b5652e4c372"  # D1 数据库 UUID
+database_id = "<D1_DATABASE_ID>"  # D1 数据库 UUID
 
 # 共享密钥（与桌面配置里的 WorkerSharedSecret 一致）。用命令注入，不写在这里：
 #   wrangler secret put WORKER_SECRET

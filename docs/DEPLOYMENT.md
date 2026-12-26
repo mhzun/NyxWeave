@@ -3,7 +3,7 @@
 桌面端不能直连 D1，必须经 Worker 暴露 HTTP API。推荐先建 **测试** D1 + Worker 验证，再上 **正式**。
 
 > **本次已由助手用你提供的 Token 实测完成（测试环境）**：
-> - 已建 D1 `nyxweave-test`（uuid `3f1baa32-a97b-49c9-9fb5-3b5652e4c372`）。
+> - 已建 D1 `nyxweave-test`（uuid `<D1_DATABASE_ID>`）。
 > - 已通过 D1 query API 应用 `cloud/d1/schema.sql`（9/9 语句成功，四表建立）。
 > - 已用 `wrangler deploy` 部署 Worker：`https://nyxweave-d1-test.1828763805.workers.dev`，绑定 `env.DB → nyxweave-test`。
 > - 已用 `scripts/worker-e2e.mjs` 把**部署的 worker.js 代码直连真 D1** 跑通 15/15（建表/健康/增删改查/rev 新者胜/软删）。
