@@ -1,0 +1,31 @@
+﻿# NyxWeave Cloudflare Worker
+# 部署前替换 name / database_name / database_id 为真实值。
+# 测试库与正式库各建一份，分别用本文件（改 account_id/name/database_id）部署。
+
+name = "nyxweave-d1-test"            # 正式环境请改为 nyxweave-d1
+main = "worker.js"
+compatibility_date = "2025-01-01"
+account_id = "1effc2e46375e1a5547e6b851fb9c37e"   # Cloudflare Account ID（自动解析自 token）
+
+# 浏览器管理台（带登录）作为静态资源随 Worker 一起部署；
+# worker.js 会把非 /rpc、非 /api、非 /health 的 GET 交给 env.ASSETS.fetch()。
+assets = { directory = "../admin", binding = "ASSETS" }
+
+# 自定义路由/子域（可选）。不设则得到 https://nyxweave-d1-test.<subdomain>.workers.dev
+# 已为国内可达绑定自定义域名（Cloudflare 代理）；换域名改这里即可。
+routes = [
+  { pattern = "nyx.mhzun.top", custom_domain = true }
+]
+
+[[d1_databases]]
+binding = "DB"                         # worker.js 中 env.DB
+database_name = "nyxweave-test"        # D1 库名
+database_id = "3f1baa32-a97b-49c9-9fb5-3b5652e4c372"  # D1 数据库 UUID
+
+# 共享密钥（与桌面配置里的 WorkerSharedSecret 一致）。用命令注入，不写在这里：
+#   wrangler secret put WORKER_SECRET
+# 值需与桌面端 secure.bin 中的 WorkerSharedSecret 相同。
+# 同时它也是浏览器管理台「首次设置密钥 setupKey」——库里没有管理员时，用它能创建首个账号。
+
+[vars]
+APP_NAME = "NyxWeave D1 API"

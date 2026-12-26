@@ -1,0 +1,28 @@
+# build output
+bin/
+obj/
+*.user
+.vs/
+# runtime data
+*.db
+*.db-wal
+*.db-shm
+*.log
+secure.bin
+# release binaries
+*.apk
+*.msi
+*.exe
+# android signing & local config
+android/app/keystore/
+android/local.properties
+android/.gradle/
+android/app/build/
+# webview2 runtime caches
+**/EBWebView/
+# deps & agent workspace
+node_modules/
+.workbuddy-ai/
+.screenshots/
+.trae-html-share-packages/
+_smoke/

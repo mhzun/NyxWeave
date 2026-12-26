@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-folio-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NyxWeave 夜织 · 管理台</title>
+  <link rel="stylesheet" href="folio.css">
+  <style>
+    .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .login-card{width:100%;max-width:400px}
+    .brand-lg{font-size:22px;font-weight:700;letter-spacing:.5px}
+    .brand-sub{color:var(--f-muted,#8a94a6);font-size:13px;margin-top:4px}
+    .toolbar-sp{display:flex;align-items:center;gap:10px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .row-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .empty{color:var(--f-muted,#8a94a6);text-align:center;padding:40px}
+    .count-pill{font-size:12px;opacity:.7;margin-left:6px}
+  </style>
+</head>
+<body class="f-body">
+  <!-- 登录 -->
+  <div id="loginView" class="login-wrap" hidden>
+    <div class="f-card login-card">
+      <div style="padding:8px 4px 16px">
+        <div class="brand-lg">NyxWeave</div>
+        <div class="brand-sub">夜织 · 云端管理台</div>
+      </div>
+      <div class="f-field">
+        <label class="f-label">用户名</label>
+        <input class="f-input" id="li_user" autocomplete="username" placeholder="管理员用户名">
+      </div>
+      <div class="f-field">
+        <label class="f-label">密码</label>
+        <input class="f-input" id="li_pass" type="password" autocomplete="current-password" placeholder="登录密码">
+      </div>
+      <div class="f-field" id="setupField" hidden>
+        <label class="f-label">首次设置密钥（setupKey）</label>
+        <input class="f-input" id="li_setup" type="password" placeholder="与 Worker 共享密钥 WORKER_SECRET 一致">
+        <div class="f-hint">首次使用：库中还没有管理员时，需填此密钥创建首个账号。</div>
+      </div>
+      <div style="margin-top:16px">
+        <button class="f-btn f-btn--primary f-btn--block" id="btnLogin">登录</button>
+      </div>
+      <div class="f-hint" id="loginMsg" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="appView" class="f-app" hidden>
+    <header class="f-toolbar">
+      <div><div class="f-card__name">NyxWeave 管理台</div></div>
+      <div class="f-grow"></div>
+      <span id="whoami" class="count-pill"></span>
+      <button class="f-btn f-btn--icon" id="btnTheme" title="切换主题">◐</button>
+      <button class="f-btn" id="btnLogout">退出</button>
+    </header>
+    <nav class="f-segmented" id="tabs" style="margin:12px">
+      <button data-view="todos" class="is-active">待办</button>
+      <button data-view="notes">便签</button>
+      <button data-view="clipboard">剪贴板</button>
+      <button data-view="tasks">定时任务</button>
+    </nav>
+    <main class="f-main">
+      <div style="display:flex;align-items:center;gap:10px;padding:0 12px 10px">
+        <div id="stat" class="f-amount-row"></div>
+        <div class="f-grow"></div>
+        <button class="f-btn f-btn--primary f-btn--sm" id="btnAdd">＋ 新建</button>
+      </div>
+      <div class="f-list" id="list" style="padding:0 12px"></div>
+    </main>
+  </div>
+
+  <script src="folio.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

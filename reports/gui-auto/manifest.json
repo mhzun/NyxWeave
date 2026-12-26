@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "steps": [
+    {
+      "name": "00-light-theme",
+      "pass": true,
+      "value": "\"LIGHT\"",
+      "screenshot": null,
+      "note": null
+    },
+    {
+      "name": "01-light-todos",
+      "pass": true,
+      "value": "5",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\01-light-todos.png",
+      "note": null
+    },
+    {
+      "name": "02-light-tasks",
+      "pass": true,
+      "value": "3",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\02-light-tasks.png",
+      "note": null
+    },
+    {
+      "name": "03-light-notes",
+      "pass": true,
+      "value": "2",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\03-light-notes.png",
+      "note": null
+    },
+    {
+      "name": "04-light-clipboard",
+      "pass": true,
+      "value": "2",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\04-light-clipboard.png",
+      "note": null
+    },
+    {
+      "name": "05-light-settings",
+      "pass": true,
+      "value": "6",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\05-light-settings.png",
+      "note": null
+    },
+    {
+      "name": "06-scroll-check",
+      "pass": true,
+      "value": "\"SCROLLABLE=true at=3000\"",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\06-scroll-check.png",
+      "note": null
+    },
+    {
+      "name": "07-add-todo-modal",
+      "pass": true,
+      "value": "\"MODAL=yes\"",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\07-add-todo-modal.png",
+      "note": null
+    },
+    {
+      "name": "08-close-modal",
+      "pass": true,
+      "value": "\"CLOSED=gone\"",
+      "screenshot": null,
+      "note": null
+    },
+    {
+      "name": "09-tab-switch",
+      "pass": true,
+      "value": "\"VIEW=shown\"",
+      "screenshot": null,
+      "note": null
+    },
+    {
+      "name": "10-dark-todos",
+      "pass": true,
+      "value": "\"DARK\"",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\10-dark-todos.png",
+      "note": null
+    },
+    {
+      "name": "11-dark-settings",
+      "pass": true,
+      "value": "\"settings-dark\"",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\11-dark-settings.png",
+      "note": null
+    },
+    {
+      "name": "12-dark-sync",
+      "pass": true,
+      "value": "\"syncview\"",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\12-dark-sync.png",
+      "note": null
+    },
+    {
+      "name": "13-light-dropdown",
+      "pass": true,
+      "value": "\"OPEN=yes\"",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\13-light-dropdown.png",
+      "note": null
+    },
+    {
+      "name": "14-dd-modal",
+      "pass": true,
+      "value": "\"DDMODAL=2\"",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\14-dd-modal.png",
+      "note": null
+    },
+    {
+      "name": "15-close-modal",
+      "pass": true,
+      "value": "\"closed\"",
+      "screenshot": null,
+      "note": null
+    },
+    {
+      "name": "16-dd-flip",
+      "pass": true,
+      "value": "\"DDPOS=740,447 w141 inView=true\"",
+      "screenshot": "G:\\File\\Project\\NyxWeave\\reports\\gui-auto\\16-dd-flip.png",
+      "note": null
+    }
+  ]
+}

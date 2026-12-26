@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NyxWeave.Core/NyxWeave.Core.csproj" />
+    <Project Path="src/NyxWeave.Storage/NyxWeave.Storage.csproj" />
+    <Project Path="src/NyxWeave.Agents/NyxWeave.Agents.csproj" />
+    <Project Path="src/NyxWeave.App/NyxWeave.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NyxWeave.Tests/NyxWeave.Tests.csproj" />
+  </Folder>
+</Solution>

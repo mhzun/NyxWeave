@@ -1,0 +1,14 @@
+{
+  "name": "nyxweave-selfhost",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NyxWeave 自有服务器：在 workerd 引擎（Miniflare）上运行与 Cloudflare 版完全相同的 worker.js",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "dependencies": {
+    "miniflare": "^3.20240129.0"
+  }
+}

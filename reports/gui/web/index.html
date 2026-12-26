@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-folio-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NyxWeave 夜织</title>
+  <link rel="stylesheet" href="folio.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="f-body">
+  <div class="f-app" id="app">
+    <div class="f-dragbar" id="dragbar"></div>
+
+    <header class="f-toolbar">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">◐</span>
+        <div>
+          <div class="brand__title">NyxWeave</div>
+          <div class="brand__sub">夜织 · 全系统自动化</div>
+        </div>
+      </div>
+      <div class="f-grow"></div>
+      <div class="win-controls">
+        <button class="f-btn f-btn--icon winbtn" id="btnMin" title="最小化"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <button class="f-btn f-btn--icon winbtn" id="btnMax" title="最大化/还原"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/></svg></button>
+        <button class="f-btn f-btn--icon f-btn--danger winbtn" id="btnClose" title="关闭到托盘"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <span class="tab-ink" id="tabInk" hidden></span>
+      <button class="tab is-active" data-view="todos">待办<span class="tab__count" id="tcTodos">0</span></button>
+      <button class="tab" data-view="tasks">定时<span class="tab__count" id="tcTasks">0</span></button>
+      <button class="tab" data-view="notes">便签<span class="tab__count" id="tcNotes">0</span></button>
+      <button class="tab" data-view="clipboard">剪贴板<span class="tab__count" id="tcClip">0</span></button>
+      <button class="tab" data-view="settings">设置</button>
+    </nav>
+
+    <main class="f-main" id="main">
+      <!-- 待办 -->
+      <section class="view" id="view-todos">
+        <div class="view__bar">
+          <div class="f-stat" id="todosStat">—</div>
+          <div class="f-grow"></div>
+          <label class="f-search">
+            <svg class="f-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+            <input class="f-search__input" id="todosSearch" type="text" placeholder="搜索待办…">
+          </label>
+          <div class="f-dd"><input type="hidden" id="todosFilter" value="all"><button type="button" class="f-dd__btn" data-ddfor="todosFilter"><span class="f-dd__lbl">全部状态</span><svg class="f-dd__arw" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="f-dd__menu"><div class="f-dd__opt is-active" data-v="all">全部状态</div><div class="f-dd__opt" data-v="open">未完成</div><div class="f-dd__opt" data-v="progress">进行中</div><div class="f-dd__opt" data-v="overdue">已超时</div><div class="f-dd__opt" data-v="done">已完成</div></div></div>
+          <button class="f-btn f-btn--primary f-btn--sm" id="btnAddTodo">＋ 新建</button>
+        </div>
+        <div class="f-list" id="todosList"></div>
+      </section>
+
+      <!-- 定时任务 -->
+      <section class="view" id="view-tasks" hidden>
+        <div class="view__bar">
+          <div class="f-stat" id="tasksStat">—</div>
+          <div class="f-grow"></div>
+          <button class="f-btn f-btn--primary f-btn--sm" id="btnAddTask">＋ 新建</button>
+        </div>
+        <div class="f-list" id="tasksList"></div>
+      </section>
+
+      <!-- 便签 -->
+      <section class="view" id="view-notes" hidden>
+        <div class="view__bar">
+          <div class="f-stat" id="notesStat">—</div>
+          <div class="f-grow"></div>
+          <label class="f-search">
+            <svg class="f-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+            <input class="f-search__input" id="notesSearch" type="text" placeholder="搜索便签…">
+          </label>
+          <button class="f-btn f-btn--primary f-btn--sm" id="btnAddNote">＋ 新建</button>
+        </div>
+        <div class="f-list" id="notesList"></div>
+      </section>
+
+      <!-- 剪贴板 -->
+      <section class="view" id="view-clipboard" hidden>
+        <div class="view__bar">
+          <div class="f-stat" id="clipStat">—</div>
+          <div class="f-grow"></div>
+          <button class="f-btn f-btn--sm" id="btnClearClip">清空</button>
+        </div>
+        <div class="f-list" id="clipList"></div>
+      </section>
+
+      <!-- 设置 -->
+      <section class="view" id="view-settings" hidden>
+        <div id="settingsBody"></div>
+      </section>
+    </main>
+
+    <footer class="f-footer">
+      <div class="f-grow">
+        <div class="f-amount-row"><span class="f-amount" id="footCount">0</span><span class="f-tag" id="footMode">本地</span></div>
+        <div class="f-detail" id="footDetail">就绪</div>
+      </div>
+      <div class="f-actions">
+        <button class="f-btn f-btn--icon" id="btnRefresh" title="刷新">⟳</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="folio.js"></script>
+  <script src="mock.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
